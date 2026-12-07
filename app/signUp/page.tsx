@@ -2,6 +2,7 @@
 import {useState} from "react"
 import axios from "axios"
 import { error } from "node:console"
+import "./signup.css";
 export default function signUp() {
 const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -17,38 +18,65 @@ const [name, setName] = useState('')
     try{
     const user = {name, email, password:password}
 
-    const res = await axios.post ('/signUp',user);
+    const res = await axios.post ('/api/signUp',user);
     console.log(res.data);
     } catch(e){
-      console.log('error found', e.message)
+      console.log('error found', 'e.message')
 
   }
 }  
   return (
      <>
+     <section>
+      <div className="color"></div>
+      <div className="color"></div>
+      <div className="color"></div>
+      <div className="box">
+     <div className="container"> 
+     <div className="form">
+      <center>
+        <div className="head">
      <h1>SignUp</h1>
-     <label htmlFor="">Name</label>
-     <input type="text" placeholder="Enter your name" 
+     <p className="p">SignUp for free</p>
+     </div>
+
+     <form>
+      <div className="inputBox">
+     {/* <label htmlFor="">Name</label> */}
+     <input type="text" placeholder="Username" 
      onChange = {(e)=>{
                 console.log(e.target.value);
                 setName(e.target.value)
               }} />
+              </div>
      <br />
-     <label htmlFor="">Email</label>
-     <input type="text" placeholder="Enter your email" 
+
+     <div className="inputBox">
+     {/* <label htmlFor="">Email</label> */}
+     <input type="email" placeholder="Email" 
      onChange = {(e)=>{
                 console.log(e.target.value);
                 setEmail(e.target.value)
               }} />
+              </div>
      <br />
-     <label htmlFor="">Password</label>
-     <input type="text" placeholder="Enter your password" 
+     <div className="inputBox">
+     {/* <label htmlFor="">Password</label> */}
+     <input type="password" placeholder="Password" 
      onChange = {(e)=>{
                 console.log(e.target.value);
                 setPassword(e.target.value)
               }} />
+              </div>
      <br />
-     <button onClick={signUp}>SignUp</button>
+     <button onClick={signUp} className="btn">SignUp</button>
+     <p>Already have an account?<a href="#">Login</a></p>
+      </form>
+     </center>
+     </div>
+     </div>
+     </div>
+      </section>
      </>
   );
 }
