@@ -3,6 +3,7 @@ import {useState} from "react"
 import axios from "axios"
 import { error } from "node:console"
 import "./login.css";
+import Link from "next/link";
 export default function login() {
 const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -63,7 +64,7 @@ const [name, setName] = useState('')
       
      <button onClick={login} className="btn">Login</button>
       
-     <p className="signup">Don't have an account? <a href="#"> SignUp </a></p>
+     <p className="signup">Don't have an account? <Link href="/signUp">SignUp</Link></p>
      </form>
      </center>
      </div>

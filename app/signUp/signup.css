@@ -15,11 +15,11 @@ section {
 section .color {
     position: absolute;
     border-radius: 50%;
-    filter: blur(150px);
+    filter: blur(100px);
 }
 
 section .color:nth-child(1) {
-    left: 150px;
+    right: 0px;
     top: -350px;
     width: 650px;
     height: 650px;
@@ -31,15 +31,16 @@ section .color:nth-child(2) {
     left: -150px;
     width: 650px;
     height: 650px;
-    background: #b46fad;
+    background: #a862a1;
 }
 
 section .color:nth-child(3) {
     right: -100px;
     bottom: 50px;
-    width: 500px;
-    height: 500px;
+    width: 700px;
+    height: 300px;
     background: #d4cb73;
+    
 }
 .box{
     position: relative;
