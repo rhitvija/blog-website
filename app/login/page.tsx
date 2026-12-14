@@ -44,7 +44,6 @@ const [name, setName] = useState('')
       
     <form>
     <div className="inputBox">
-     {/* <label htmlFor="">Email</label> */}
      <input type="text" placeholder="Email" 
      onChange = {(e)=>{
                 console.log(e.target.value);
@@ -53,7 +52,6 @@ const [name, setName] = useState('')
     </div>
      <br />
      <div className="inputBox">
-     {/* <label  >Password</label> */}
      <input type="password" placeholder="Password" 
      onChange = {(e)=>{
                 console.log(e.target.value);

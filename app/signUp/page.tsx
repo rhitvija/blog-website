@@ -17,7 +17,7 @@ const [name, setName] = useState('')
 
   async function signUp(){
     try{
-    const user = {name, email, password:password}
+    const user = {name, email, password}
 
     const res = await axios.post ('/api/signUp',user);
     console.log(res.data);
@@ -43,7 +43,6 @@ const [name, setName] = useState('')
 
      <form>
       <div className="inputBox">
-     {/* <label htmlFor="">Name</label> */}
      <input type="text" placeholder="Username" 
      onChange = {(e)=>{
                 console.log(e.target.value);
@@ -53,7 +52,6 @@ const [name, setName] = useState('')
      <br />
 
      <div className="inputBox">
-     {/* <label htmlFor="">Email</label> */}
      <input type="email" placeholder="Email" 
      onChange = {(e)=>{
                 console.log(e.target.value);
@@ -62,7 +60,6 @@ const [name, setName] = useState('')
               </div>
      <br />
      <div className="inputBox">
-     {/* <label htmlFor="">Password</label> */}
      <input type="password" placeholder="Password" 
      onChange = {(e)=>{
                 console.log(e.target.value);
