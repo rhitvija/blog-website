@@ -45,7 +45,7 @@ export async function POST(req:NextRequest) {
 }catch(e){
     return NextResponse.json({
         msg:"error found",
-        // @ts-error some
+        // @ts-ignore
         error:e.message
     })
 }
