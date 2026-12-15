@@ -7,24 +7,6 @@
     justify-content: center;
     align-items: center;
 }
-/* .box1{
-    border: 1px solid black;
-    height: 25vh;
-    width: 25vw;
-    margin: 20px;
-}
-.box2{
-    border: 1px solid black;
-    height: 25vh;
-    width: 25vw;
-    margin: 20px;
-}
-.box3{
-    border: 1px solid black;
-    height: 25vh;
-    width: 25vw;
-    margin: 20px;
-} */
 h1{
     margin: 40px;
 }
@@ -37,7 +19,7 @@ ul{
     margin-top: 30px;
     margin-left: 50px;
     padding: 20px;
-    border: 1px solid black;
+    /* border: 1px solid black; */
     height: 40  vh;
     width: 20vw;
     border-radius: 10px;
@@ -45,7 +27,11 @@ ul{
 }
 .img{
     height: 25vh;
-    width: 17vw;
-    margin-left: 20px;
+    width: 20vw;
+    /* margin-left: 20px; */
     border-radius: 10px;
+}
+h2{
+    padding-top: 10px;
+    padding-bottom: 10px;
 }

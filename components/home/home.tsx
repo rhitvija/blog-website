@@ -38,7 +38,9 @@ export default async function BlogPage() {
 
 return(
   <>
-
+  <center>
+  <h1>Artificial Intelligence:<i> Shaping Tomorrow's World </i></h1>
+  </center>
   <div style={{display:"flex", marginLeft:"9%"}}>
       {posts.map((post)=>(
      <div className="card">
@@ -47,7 +49,7 @@ return(
           <img className="img" src="/images/1.jpg" alt="AI" />
           <h2>{post.title}</h2>
           <p>{post.description}</p>
-          <Link href={'/login'}>read more</Link>
+          <Link href={'/login'}>Read more</Link>
         </div>
 
       </div>
