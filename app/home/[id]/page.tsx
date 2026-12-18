@@ -12,6 +12,7 @@ export default function SingleBlog({
   params: Promise<{ id: string }>;
 }) {
   return (
+    <div className="singleBlog">
     <main className="blog-page">
       <Link href="/home" className="blog-back">
         &larr; Back to all blogs
@@ -20,6 +21,7 @@ export default function SingleBlog({
         <BlogArticle params={params} />
       </Suspense>
     </main>
+    </div>
   );
 }
 
@@ -35,6 +37,7 @@ async function BlogArticle({
   if (!blog) notFound();
 
   return (
+    <div className="singleBlog">
     <article className="blog-single">
       <div>
         <img className="image" src="/images/1.jpg" alt="AI" />
@@ -42,6 +45,7 @@ async function BlogArticle({
       <h1 className="head">{blog.title}</h1>
       <p>{blog.description}</p>
     </article>
+    </div>
   );
 }
 
@@ -53,4 +57,4 @@ function BlogSkeleton() {
       <div className="skeleton skeleton-text" />
     </article>
   );
-}
+ }
