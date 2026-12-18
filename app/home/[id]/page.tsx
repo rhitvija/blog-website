@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/app/src/db/drizzle";
 import { blogs } from "@/app/src/db/schema";
-import "./id.css";
+ 
 
 export default function SingleBlog({
   params,

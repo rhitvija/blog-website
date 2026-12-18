@@ -1,10 +1,10 @@
-import BlogPage from "@/components/home/home";
-import Image from "next/image";
+ 
+ 
 
 export default function Home() {
   return (
      <>
-     <BlogPage/>
+     <h1>this is landing page</h1>
      </>
   );
 }

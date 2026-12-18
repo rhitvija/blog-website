@@ -36,7 +36,7 @@ const [name, setName] = useState('')
      <div className="container"> 
      <div className="form">
       <center>
-        <div className="head">
+        <div className="login">
      <h1>Login</h1>
      <p className="p">Login to your account</p>
      </div>

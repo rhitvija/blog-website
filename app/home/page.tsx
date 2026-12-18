@@ -1,121 +1,39 @@
-import { Suspense } from "react";
-import { db } from "@/app/src/db/drizzle";
-import { blogs } from "@/app/src/db/schema";
-// import "./home.css";
 import Link from "next/link";
 
-export default function BlogPage() {
+export default function Page() {
   return (
     <>
+    <div className="frontPage">
+    <nav className="navbar">
+      <div className="nav">
+        <h3 className="bloq">BLOQ</h3>
+        <Link className="anchor" style={{color:"black", textDecoration:"none", marginLeft:"60px"}} href="/explore">Explore</Link> 
+        {/* <a className="anchor" style={{color:"black", textDecoration:"none", marginLeft:"60px"}} href="/explore">Explore using a tag</a>  */}
+        <Link className="anchor" style={{color:"black", textDecoration:"none"}} href="#">Bloq Studio</Link> 
+        <Link className="anchor" style={{color:"black", textDecoration:"none"}} href="#">Enterprise</Link> 
+        <Link className="link" href="/login">Log In</Link>
+        <button className="get">Get Started</button>
+      </div>
+    </nav>
+
       <center>
-        <h1>
-          Artificial Intelligence:<i> Shaping Tomorrow's World </i>
+        <h1 className="createBlog">
+          Create a blog <br/>worth sharing
         </h1>
+        <p className="info">Get a full suite intuitive design features and powerful marketing tools<br/>to create a unique blog that leaves a lasting impression.</p>
+        <button className="button">Start Blogging</button>
+        <p className="note">Try if for free for an unlimited time and upgrade when you need.</p>
+        <div>
+        <img className="pic" src="/images/2.jpg" alt="" />
+         
+
+        </div>
+        
       </center>
-      <Suspense fallback={<BlogListSkeleton />}>
-        <BlogList />
-      </Suspense>
+      </div>
+       
     </>
   );
 }
 
-async function BlogList() {
-  let posts: (typeof blogs.$inferSelect)[] = [];
-
-  try {
-    posts = await db.select().from(blogs);
-  } catch (e) {
-    const error = e instanceof Error ? e.message : "Failed to load blogs";
-    return (
-      <p style={{ marginLeft: "9%" }}>Failed to load blogs: {error}</p>
-    );
-  }
-
-  if (posts.length === 0) {
-    return <p style={{ marginLeft: "9%" }}>No blogs yet.</p>;
-  }
-
-  //  updated code with design :
-
-  // return (
-  //     <main className="blog-page">
-  //       <h1 className="blog-heading">All Blogs</h1>
-
-  //       {posts.length === 0 ? (
-  //         <p className="blog-empty">No blogs yet.</p>
-  //       ) : (
-  //         <div className="blog-grid">
-  //           {posts.map((post) => (
-  //             // <Link key={post.id} href={`/home/${post.id}`} className="blog-item">
-  //               {/* {post.image && <img src={post.image} alt={post.title} className="blog-img" />} */}
-  //               <h2>{post.title}</h2>
-  //               <p>{post.description}</p>
-  //             // </Link>
-  //           ))}
-  //         </div>
-  //       )}
-  //     </main>
-  //   );
-
-  return (
-    <div style={{ display: "flex", marginLeft: "9%" }}>
-      {posts.map((post) => (
-        <Link key={post.id} href={`/home/${post.id}`}>
-          <div className="card">
-            <div>
-              <img className="img" src="/images/1.jpg" alt="AI" />
-              <h2 className="head">{post.title}</h2>
-              <p className="para">{post.description.slice(0, 200)}</p>
-            </div>
-          </div>
-        </Link>
-      ))}
-
-      {/* <img className="img" src="/images/1.jpg" alt="AI" />
-    <h2>The Future of Artificial Intelligence</h2>
-    <p>Discover how artificial intelligence is transforming our everyday lives, from smart assistants to advanced technologies. Explore its potential, benefits, challenges, and the endless possibilities it holds for the future.</p>
-     */}
-    </div>
-  );
-}
-
-function BlogListSkeleton() {
-  return (
-    <div
-      style={{ display: "flex", marginLeft: "9%" }}
-      aria-hidden="true"
-    >
-      {[0, 1, 2].map((index) => (
-        <div className="card" key={index}>
-          <div>
-            <div
-              style={{
-                height: "25vh",
-                width: "20vw",
-                background: "#e5e7eb",
-                borderRadius: 10,
-              }}
-            />
-            <div
-              style={{
-                height: 24,
-                width: "70%",
-                background: "#e5e7eb",
-                borderRadius: 6,
-                margin: "10px 0",
-              }}
-            />
-            <div
-              style={{
-                height: 14,
-                width: "90%",
-                background: "#e5e7eb",
-                borderRadius: 6,
-              }}
-            />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+ 

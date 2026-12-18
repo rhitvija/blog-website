@@ -19,3 +19,25 @@ export async function GET(req: NextRequest) {
         }, { status: 500 });
     }
 }
+
+export async function POST(req:Request){
+    try{
+        const{title, description} = await req.json();
+        console.log(title,description)
+
+        if(!title || !description){
+            return NextResponse.json({
+                msg:"Title and Description are required"
+            }, {status:400})
+        }
+        await db.insert(blogs).values({title, description});
+
+        return NextResponse.json({
+            msg:"Blog created successfully!"
+        })
+    }catch{
+        return NextResponse.json({
+            msg:"Could not create the blog"
+        }, {status:500})
+    }
+}
