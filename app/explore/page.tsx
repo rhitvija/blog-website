@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { db } from "@/app/src/db/drizzle";
 import { blogs } from "@/app/src/db/schema";
 import Link from "next/link";
-import BlogForm from "@/components/components/blogForm";
+import BlogForm from "@/app/blogForm/page";
 
 <Suspense fallback={<BlogListSkeleton />}>  
     <BlogList />

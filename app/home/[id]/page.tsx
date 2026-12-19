@@ -14,7 +14,7 @@ export default function SingleBlog({
   return (
     <div className="singleBlog">
     <main className="blog-page">
-      <Link href="/home" className="blog-back">
+      <Link href="/explore" className="blog-back">
         &larr; Back to all blogs
       </Link>
       <Suspense fallback={<BlogSkeleton />}>
@@ -42,7 +42,7 @@ async function BlogArticle({
       <div>
         <img className="image" src="/images/1.jpg" alt="AI" />
       </div>
-      <h1 className="head">{blog.title}</h1>
+      <h1 className="heading">{blog.title}</h1>
       <p>{blog.description}</p>
     </article>
     </div>

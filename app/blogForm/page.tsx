@@ -19,8 +19,8 @@ export default function BlogForm(){
     }
    }
     return (<>
-    {/* <div className="create">
-    <h1 className="cb">Create a Blog</h1>
+    <div className="create">
+    <h1 className="blog">Create a Blog</h1>
 
     <input className="title" type="text" placeholder="Title"  onChange={((e)=>{
 
@@ -31,6 +31,6 @@ setTitle(e.target.value)
 setDesc(e.target.value)
     })}/>
     <button className="btn" onClick={handleClick}>Submit</button>
-    </div> */}
+    </div>
     </>)
 }
